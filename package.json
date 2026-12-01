@@ -1,0 +1,16 @@
+{
+  "name": "orca-brain-rot-premium",
+  "private": true,
+  "type": "module",
+  "description": "Orca plugin: a Substack reader panel with For You, Explore, Following and Saved.",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "orca plugin types . && tsc -p .",
+    "test": "orca plugin test . --json",
+    "check": "orca plugin check . --json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

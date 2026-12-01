@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "brain-rot-premium",
+  "name": "Brain Rot Premium",
+  "version": "0.1.0",
+  "description": "Read Substack in a side panel: free posts in a clean reader, a For You feed, Explore by category, the newsletters you follow, and a Saved list. Optional sign-in opens Substack in an Orca browser tab, reads only substack.com's session cookie from it through the orca CLI, and keeps that cookie in the plugin's encrypted secrets; the plugin talks only to Substack and sends no analytics.",
+  "icon": "docs/listing/icon.png",
+  "cover": {
+    "path": "docs/listing/cover.png",
+    "alt": "Brain Rot Premium beside a For You feed and a post open in the reader"
+  },
+  "screenshots": [
+    {
+      "path": "docs/listing/s1-lists-light.png",
+      "alt": "The For You, Explore and Following tabs in the light theme, with posts from demo newsletters",
+      "caption": "For You, Explore and Following"
+    },
+    {
+      "path": "docs/listing/s2-reader-dark.png",
+      "alt": "A post in the reader, its comment thread, and the confirmation shown before a restack, in the dark theme",
+      "caption": "The reader, the comment thread and the check before anything public"
+    },
+    {
+      "path": "docs/listing/s3-saved-dark.png",
+      "alt": "The Saved list, the settings menu and the Following list in the dark theme",
+      "caption": "Saved, settings and Following"
+    },
+    {
+      "path": "docs/listing/s4-signed-out-light.png",
+      "alt": "Trending posts, Explore and the reader while signed out, in the light theme",
+      "caption": "Everything here works signed out"
+    }
+  ],
+  "author": {
+    "name": "sanchman21"
+  },
+  "repository": "https://github.com/sanchman21/orca-brain-rot-premium",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "brain-rot-premium",
+        "title": "Brain Rot Premium",
+        "icon": "book",
+        "entry": "panel/index.html",
+        "ui": "html"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "secrets:own"
+    },
+    {
+      "kind": "workspace:read"
+    }
+  ]
+}
